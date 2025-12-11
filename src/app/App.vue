@@ -1,3 +1,5 @@
 <template>
-  <div class="flex bg-red-50"></div>
+  <div>
+    
+  </div>
 </template>

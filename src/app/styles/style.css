@@ -1,16 +1,76 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@layer base {
+  html {
+    @apply font-sans text-base antialiased;
+    /* font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif; */
+    font-family: Verdana, Geneva, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+  }
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  body {
+    @apply bg-white text-gray-800;
+    line-height: 1.5;
+  }
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Заголовки */
+  h1 {
+    @apply mt-8 mb-4 text-4xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply mt-6 mb-3 text-3xl font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply mt-5 mb-2 text-2xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply mt-4 mb-2 text-xl font-semibold tracking-tight;
+  }
+
+  h5 {
+    @apply mt-3 mb-2 text-lg font-medium tracking-tight;
+  }
+
+  h6 {
+    @apply mt-3 mb-2 text-base font-medium tracking-tight;
+  }
+
+  /* Текстовые элементы */
+  p {
+    @apply mb-4 leading-relaxed;
+  }
+
+  a {
+    @apply text-blue-600 underline hover:text-blue-800;
+  }
+
+  ul,
+  ol {
+    @apply mb-4 pl-6;
+  }
+
+  li {
+    @apply mb-1;
+  }
+
+  blockquote {
+    @apply my-4 border-l-4 border-gray-300 pl-4 text-gray-700 italic;
+  }
+
+  hr {
+    @apply my-8 border-gray-200;
+  }
+
+  /* Формы */
+  input,
+  textarea,
+  select,
+  button {
+    @apply font-sans;
+  }
 }
