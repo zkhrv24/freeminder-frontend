@@ -87,11 +87,14 @@
   --color-bg-primary: var(--bg-primary);
   --color-bg-secondary: var(--bg-secondary);
   --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-error: var(--bg-error);
 
   --color-borders: var(--borders);
 
   --color-txt-primary: var(--txt-primary);
   --color-txt-secondary: var(--txt-secondary);
+
+  --color-error: var(--error);
 }
 
 :root {
@@ -101,9 +104,12 @@
   --bg-primary: #ffffff;
   --bg-secondary: #cfe0f8;
   --bg-tertiary: #fcd9df;
+  --bg-error: #fdf0f0;
 
   --borders: #f3f3f3;
 
   --txt-primary: rgb(62, 67, 71);
   --txt-secondary: #a5a6aa;
+
+  --error: #dd2222;
 }

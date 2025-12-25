@@ -3,6 +3,8 @@ import { computed, onMounted, ref, Transition, useAttrs } from 'vue'
 import EyeClose from '../../assets/EyeClose.vue'
 import EyeOpen from '../../assets/EyeOpen.vue'
 import { BaseButton } from '../..'
+import Error from '../../assets/Error.vue'
+import { twMerge } from 'tailwind-merge'
 
 const modelValue = defineModel({ required: true })
 
@@ -89,6 +91,25 @@ const ariaAttributes = computed(() => {
 
   return attrs
 })
+
+function focusOnError() {
+  if (props.error && !props.disabled) {
+    // Фокус на поле при ошибке (если разрешено)
+    document.getElementById(inputId.value)?.focus()
+  }
+}
+
+const className = computed(() =>
+  twMerge(
+    'w-full rounded-lg border bg-bg-primary px-4 py-2.5 placeholder-txt-secondary shadow transition-all duration-300 focus:outline-none',
+    props.error ? 'border-error bg-bg-error placeholder-red-200' : 'border-borders',
+    props.disabled && 'cursor-not-allowed opacity-75',
+    props.readonly && 'bg-gray-50',
+    !props.disabled &&
+      !props.readonly &&
+      'hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary'
+  )
+)
 </script>
 
 <template>
@@ -97,11 +118,11 @@ const ariaAttributes = computed(() => {
     <label
       :for="inputId"
       class="flex gap-1 text-sm font-semibold text-txt-primary"
-      :class="{ 'text-red-600': error }"
+      :class="{ 'text-error': error }"
     >
       <span>{{ label }}</span>
 
-      <span v-if="required" class="ml-0.5 text-red-500">*</span>
+      <span v-if="required" class="ml-0.5 text-error">*</span>
     </label>
 
     <!-- Обертка для позиционирования иконок -->
@@ -118,15 +139,7 @@ const ariaAttributes = computed(() => {
         :autofocus="autofocus"
         :autocomplete="autocomplete"
         :maxlength="maxlength"
-        :class="[
-          'w-full rounded-lg border bg-bg-primary px-4 py-2.5 placeholder-txt-secondary shadow transition-all duration-300 focus:outline-none',
-          error ? 'border-red-500 bg-red-50 placeholder-red-200' : 'border-borders',
-          disabled && 'cursor-not-allowed opacity-75',
-          readonly && 'bg-gray-50',
-          !disabled &&
-            !readonly &&
-            'hover:border-primary focus:border-primary focus:ring-1 focus:ring-primary',
-        ]"
+        :class="className"
         v-bind="{ ...ariaAttributes, ...attrs }"
         @input="handleInput"
         @blur="handleBlur"
@@ -163,22 +176,20 @@ const ariaAttributes = computed(() => {
     </div>
 
     <!-- Сообщение об ошибке с ARIA-live -->
-    <div
-      v-if="error"
-      :id="`${inputId}-error`"
-      role="alert"
-      aria-live="assertive"
-      class="mt-1 flex items-center text-sm text-red-600"
-    >
-      <svg class="mr-1 h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
-        <path
-          fill-rule="evenodd"
-          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-          clip-rule="evenodd"
-        />
-      </svg>
-      {{ error }}
-    </div>
+    <transition name="error-slide" @after-enter="focusOnError">
+      <div
+        v-if="error"
+        :id="`${inputId}-error`"
+        role="alert"
+        aria-live="assertive"
+        class="overflow-hidden"
+      >
+        <div class="mt-1 flex min-h-6 items-center gap-1 text-sm text-error">
+          <Error />
+          <span class="animate-fade-in">{{ error }}</span>
+        </div>
+      </div>
+    </transition>
 
     <!-- Подсказка (опционально) -->
     <div v-if="$slots.helper" class="mt-1 text-xs text-txt-secondary">
@@ -186,3 +197,53 @@ const ariaAttributes = computed(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Плавная анимация высоты */
+.error-slide-enter-active,
+.error-slide-leave-active {
+  transition:
+    max-height 0.35s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 0.2s ease-in-out;
+  overflow: hidden;
+}
+
+.error-slide-enter-from,
+.error-slide-leave-to {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+}
+
+.error-slide-enter-to {
+  max-height: 100px; /* Достаточно для 3-4 строк текста */
+}
+
+.error-slide-leave-from {
+  max-height: 100px;
+}
+
+/* Анимация появления текста */
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Оптимизация для скринридеров */
+@media (prefers-reduced-motion: reduce) {
+  .error-slide-enter-active,
+  .error-slide-leave-active {
+    transition: none;
+  }
+}
+</style>

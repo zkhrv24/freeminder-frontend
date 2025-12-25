@@ -42,7 +42,7 @@ const variantsColored = {
   filled: {
     primary:
       'bg-primary border-primary hover:bg-primary-dark hover:border-primary-dark focus:ring-primary-dark',
-    secondary: 'bg-bg-primary text-txt-primary border-borders focus:ring-txt-secondary',
+    secondary: 'bg-bg-primary text-txt-primary border-borders focus:ring-txt-secondary shadow-xs',
     dark: 'bg-dark border-dark hover:bg-dark-dark hover:border-dark-dark focus:ring-dark-dark',
     accent:
       'bg-accent border-accent hover:bg-accent-dark hover:border-accent-dark focus:ring-accent-dark',
@@ -183,7 +183,7 @@ const ariaAttributes = computed(() => {
     ref="buttonRef"
     :id="buttonId"
     :class="buttonClassName"
-    :disabled="disabled || (loading && !ariaLabel)"
+    :disabled="disabled || loading"
     v-bind="{ ...ariaAttributes, ...attrs }"
     @click="handleClick"
     @keydown="handleKeydown"
