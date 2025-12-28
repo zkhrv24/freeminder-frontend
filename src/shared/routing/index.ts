@@ -10,3 +10,11 @@ export const AUTH_ROUTES = {
     meta: { requiresAuth: false },
   },
 } as const
+
+export const PROTECTED_ROUTES = {
+  DASHBOARD: {
+    path: 'dashboard',
+    name: 'dashboard',
+    meta: { requiresAuth: true },
+  },
+}

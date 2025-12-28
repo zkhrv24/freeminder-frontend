@@ -12,11 +12,30 @@ export const routes: RouteRecordRaw[] = [
         ...AUTH_ROUTES.LOGIN,
         component: () => import('@/pages/auth/login'),
       },
-    ]
+    ],
   },
   {
     path: '/',
-    name: 'dashboard',
-    component: () => import('@/pages/dashboard')
-  }
+    name: 'mainLayout',
+    component: () => import('@/pages/dashboard'),
+    redirect: 'dashboard',
+    children: [
+      {
+        path: 'dashboard',
+        name: 'dashboard',
+        component: () => import('@/pages/dashboard'),
+        meta: {
+          requiresAuth: true,
+        },
+      },
+      {
+        path: 'qwe',
+        name: 'qwe',
+        component: () => import('@/pages/dashboard'),
+        meta: {
+          requiresAuth: true,
+        },
+      },
+    ],
+  },
 ]
