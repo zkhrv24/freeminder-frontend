@@ -3,7 +3,7 @@ import { login } from '.'
 import type { IAuthData, IAuthError, IAuthResponse } from '../model/types'
 import type { AxiosError } from 'axios'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/shared/auth'
+import { useAuthStore } from '@/shared/authentication'
 import { storeToRefs } from 'pinia'
 
 export function useLogin() {

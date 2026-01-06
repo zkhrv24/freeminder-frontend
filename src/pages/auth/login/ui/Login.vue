@@ -45,7 +45,7 @@ const { mutate, error, isPending } = useLogin()
         color="secondary"
         class-name="rounded-lg mt-2 w-full"
       >
-        <div class="flex items-center gap-2">
+        <div class="flex items-center justify-center gap-2">
           <Google />
           <span> Войти с помощью Google </span>
         </div>

@@ -1,3 +1,5 @@
+import { Dashboard, Inbox } from '../ui'
+
 export const AUTH_ROUTES = {
   LOGIN: {
     path: 'login',
@@ -15,6 +17,11 @@ export const PROTECTED_ROUTES = {
   DASHBOARD: {
     path: 'dashboard',
     name: 'dashboard',
-    meta: { requiresAuth: true },
+    meta: { requiresAuth: true, nameRus: 'Дашборд', icon: Dashboard },
+  },
+  INBOX: {
+    path: 'inbox',
+    name: 'inbox',
+    meta: { requiresAuth: true, nameRus: 'Входящие', icon: Inbox },
   },
 }

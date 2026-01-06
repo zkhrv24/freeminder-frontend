@@ -1,5 +1,3 @@
 <template>
-  <p>qwe</p>
-  <RouterLink to="qwe">zxc</RouterLink>
-  <RouterView />
+  <main class="base-block h-full flex-1 rounded-lg"></main>
 </template>

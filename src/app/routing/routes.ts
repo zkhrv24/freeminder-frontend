@@ -1,4 +1,4 @@
-import { AUTH_ROUTES } from '@/shared/routing'
+import { AUTH_ROUTES, PROTECTED_ROUTES } from '@/shared/routing'
 import type { RouteRecordRaw } from 'vue-router'
 
 export const routes: RouteRecordRaw[] = [
@@ -17,24 +17,16 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'mainLayout',
-    component: () => import('@/pages/dashboard'),
+    component: () => import('@/app/layouts/MainLayout/MainLayout.vue'),
     redirect: 'dashboard',
     children: [
       {
-        path: 'dashboard',
-        name: 'dashboard',
+        ...PROTECTED_ROUTES.DASHBOARD,
         component: () => import('@/pages/dashboard'),
-        meta: {
-          requiresAuth: true,
-        },
       },
       {
-        path: 'qwe',
-        name: 'qwe',
+        ...PROTECTED_ROUTES.INBOX,
         component: () => import('@/pages/dashboard'),
-        meta: {
-          requiresAuth: true,
-        },
       },
     ],
   },

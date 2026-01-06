@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useAuthStore } from '@/shared/auth'
+import { useAuthStore } from '@/shared/authentication'
 import { Loader } from '@/shared/ui'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { onMounted } from 'vue'

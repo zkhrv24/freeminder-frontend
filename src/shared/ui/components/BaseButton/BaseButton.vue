@@ -16,6 +16,7 @@ const props = withDefaults(
     disabled?: boolean
     loadingText?: string // Текст для скринридеров в состоянии загрузки
     ariaLabel?: string // Явный aria-label для случаев с иконками
+    contentClassName?: string
   }>(),
   {
     type: 'button',
@@ -59,7 +60,8 @@ const variantsColored = {
   },
   ghost: {
     primary: 'text-primary hover:bg-primary/20 focus:bg-primary/50 focus:ring-primary',
-    secondary: '',
+    secondary:
+      'hover:bg-txt-secondary/15 focus:ring-txt-secondary focus:bg-txt-secondary/20 text-txt-secondary',
     dark: 'text-dark hover:bg-dark/20 focus:bg-dark/50 focus:ring-dark',
     accent: 'text-accent hover:bg-accent/20 focus:bg-accent/50 focus:ring-accent',
     error: 'text-error hover:bg-error/20 focus:bg-error/50 focus:ring-error',
@@ -174,6 +176,13 @@ const ariaAttributes = computed(() => {
 
   return attrs
 })
+
+const _contentClassName = computed(() =>
+  twMerge(
+    props.contentClassName,
+    `items-center transition-opacity duration-200 ${props.loading ? 'pointer-events-none opacity-0' : 'opacity-100'}`
+  )
+)
 </script>
 
 <template>
@@ -189,14 +198,7 @@ const ariaAttributes = computed(() => {
     @keydown="handleKeydown"
   >
     <!-- Визуальное содержимое -->
-    <span
-      class="inline-flex items-center gap-2 transition-opacity duration-200"
-      :class="{
-        'pointer-events-none opacity-0': loading,
-        'opacity-100': !loading,
-      }"
-      aria-hidden="true"
-    >
+    <span :class="_contentClassName" aria-hidden="true">
       <slot />
     </span>
 

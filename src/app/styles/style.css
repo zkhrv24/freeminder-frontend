@@ -4,7 +4,7 @@
   #app {
     width: 100%;
     height: 100%;
-    @apply bg-linear-to-br from-bg-secondary from-5% to-bg-tertiary
+    @apply overflow-hidden bg-linear-to-br from-bg-secondary from-5% to-bg-tertiary;
   }
 
   html {
@@ -59,14 +59,14 @@
     @apply rounded text-primary transition-all duration-300 hover:text-primary-dark focus:ring-1 focus:outline-none;
   }
 
-  ul,
+  /* ul,
   ol {
     @apply mb-4 pl-6;
   }
 
   li {
     @apply mb-1;
-  }
+  } */
 
   blockquote {
     @apply my-4 border-l-4 border-gray-300 pl-4 text-gray-700 italic;
@@ -78,6 +78,10 @@
 
   button {
     @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+
+  .base-block {
+    @apply rounded border border-borders bg-bg-primary/70 shadow backdrop-blur-2xl;
   }
 }
 
@@ -110,7 +114,7 @@
   --borders: #f3f3f3;
 
   --txt-primary: rgb(62, 67, 71);
-  --txt-secondary: #a5a6aa;
+  --txt-secondary: #74757a;
 
   --error: #dd2222;
 }
