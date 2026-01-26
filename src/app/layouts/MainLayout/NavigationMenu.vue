@@ -45,8 +45,8 @@ const routes = Object.values(PROTECTED_ROUTES)
             <li v-for="route in routes" :key="route.name" class="flex h-10">
               <RouterLink
                 :to="route.path"
-                :class="`flex ${isSideMenuOpen ? 'justify-start' : 'justify-center'} transition-custom w-full items-center gap-2 p-1 text-txt-secondary duration-300 hover:bg-bg-primary/65 focus:bg-bg-primary/70 focus:shadow focus:ring-borders`"
-                active-class="text-txt-primary font-semibold bg-bg-primary/75 hover:bg-bg-primary/85 focus:bg-bg-primary/85 shadow focus:ring-txt-secondary/30"
+                :class="`flex ${isSideMenuOpen ? 'justify-start' : 'justify-center'} transition-custom w-full items-center gap-2 p-1 text-txt-secondary duration-300 hover:bg-bg-primary/40 focus:bg-bg-primary/45 focus:shadow focus:ring-borders`"
+                active-class="text-txt-primary font-semibold bg-bg-primary/50 hover:bg-bg-primary/70 focus:bg-bg-primary/85 shadow focus:ring-txt-secondary/30"
               >
                 <component :is="route.meta.icon" class="size-5 min-w-5" />
                 <span v-if="isSideMenuOpen" class="truncate">{{ route.meta.nameRus }}</span>

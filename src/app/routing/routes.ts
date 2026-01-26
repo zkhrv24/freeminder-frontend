@@ -26,7 +26,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         ...PROTECTED_ROUTES.INBOX,
-        component: () => import('@/pages/dashboard'),
+        component: () => import('@/pages/inbox'),
       },
     ],
   },

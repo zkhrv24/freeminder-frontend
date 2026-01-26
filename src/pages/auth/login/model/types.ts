@@ -1,4 +1,4 @@
-import type { IUser } from '@/shared/global-state'
+import type { IUser } from "@/shared/authentication"
 
 export interface IAuthData {
   login: string

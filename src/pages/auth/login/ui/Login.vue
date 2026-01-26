@@ -15,7 +15,7 @@ const { mutate, error, isPending } = useLogin()
   >
     <h3>Авторизация</h3>
     <form @submit.prevent="mutate({ login, password })" class="flex w-full flex-col gap-2">
-      <BaseInput v-model:model-value="login" label="Логин" id="login" autofocus />
+      <BaseInput autofocus v-model:model-value="login" label="Логин" id="login" />
       <BaseInput
         type="password"
         show-password-toggle

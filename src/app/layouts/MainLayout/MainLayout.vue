@@ -8,10 +8,13 @@ import NavigationMenu from './NavigationMenu.vue'
 
     <RouterView v-slot="{ Component }">
       <Transition
-        appear
-        appear-from-class="translate-x-96"
-        appear-active-class="transition-all duration-300"
-        appear-to-class="translate-x-0"
+        mode="out-in"
+        enter-from-class="translate-x-96 opacity-0"
+        enter-active-class="transition-all duration-300"
+        enter-to-class="translate-x-0 opacity-100"
+        leave-from-class="translate-x-0 opacity-100"
+        leave-active-class="transition-all duration-300"
+        leave-to-class="translate-x-96 opacity-0"
       >
         <component :is="Component" />
       </Transition>

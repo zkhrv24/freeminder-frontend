@@ -1,0 +1,107 @@
+<script setup lang="ts">
+import { TaskItem, TaskEditForm, type ITask, DEFAULT_TASK, useCreateTask } from '@/entities/task'
+import { useGetInbox } from '../api/inboxQueries'
+import InboxSkeleton from './InboxSkeleton.vue'
+import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
+import { nextTick, ref, type ComponentPublicInstance } from 'vue'
+import { useQueryClient } from '@tanstack/vue-query'
+import { INBOX_QUERY_KEYS } from '../api/keys'
+
+const queryClient = useQueryClient()
+
+const { data: inbox, isError, isLoading } = useGetInbox()
+
+const isCreate = ref(false)
+const currentTask = ref<ITask | null>(null)
+
+const createFormRef = ref<ComponentPublicInstance | null>(null)
+
+function onCreateClick() {
+  currentTask.value = { ...DEFAULT_TASK }
+  isCreate.value = true
+
+  nextTick(() => {
+    const formElement = createFormRef.value?.$el as HTMLElement | undefined
+
+    if (formElement) {
+      // Плавная прокрутка с учётом доступности
+      formElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'nearest',
+      })
+
+      requestAnimationFrame(() => {
+        const firstInput = formElement.querySelector<HTMLInputElement>('input, textarea')
+        firstInput?.focus()
+      })
+    }
+  })
+}
+
+const { mutate: createTask, isPending: isCreatePending } = useCreateTask()
+
+function onCreate() {
+  if (!currentTask.value) return
+
+  createTask(
+    {
+      status: 'inbox',
+      title: currentTask.value?.title,
+      description: currentTask.value.description,
+    },
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())
+        currentTask.value = null
+        isCreate.value = false
+      },
+    }
+  )
+}
+</script>
+
+<template>
+  <main class="base-block flex h-full flex-1 flex-col rounded-lg">
+    <header class="border-b border-borders-secondary p-2 px-4 shadow-xs">
+      <BaseButton
+        content-class-name="flex items-center gap-2 text-base"
+        class-name="px-2 py-1"
+        @click="onCreateClick"
+      >
+        <Plus class="size-5" />
+        <span>Добавить</span>
+      </BaseButton>
+    </header>
+    <FadeTransition>
+      <InboxSkeleton v-if="isLoading" />
+
+      <h2 v-else-if="isError">Произошла ошибка</h2>
+
+      <ul v-else class="flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll p-4">
+        <FadeTransition>
+          <TaskEditForm
+            ref="createFormRef"
+            v-if="isCreate && currentTask"
+            is-create
+            v-model:task="currentTask"
+            :is-saving="isCreatePending"
+            @save="onCreate"
+            @cancel="isCreate = false"
+          />
+        </FadeTransition>
+        <TransitionGroup
+          mode="out-in"
+          enter-from-class="translate-x-96 opacity-0"
+          enter-active-class="transition-all duration-300"
+          enter-to-class="translate-x-0 opacity-100"
+          leave-from-class="translate-x-0 opacity-100"
+          leave-active-class="transition-all duration-300"
+          leave-to-class="translate-x-96 opacity-0"
+        >
+          <TaskItem v-for="task in inbox" :key="task.id" :task="task" />
+        </TransitionGroup>
+      </ul>
+    </FadeTransition>
+  </main>
+</template>

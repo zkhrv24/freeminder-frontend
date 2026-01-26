@@ -1,0 +1,13 @@
+<template>
+  <Transition
+    mode="out-in"
+    enter-from-class="opacity-0"
+    enter-active-class="transition-opacity"
+    enter-to-class="opacity-100"
+    leave-from-class="opacity-100"
+    leave-active-class="transition-opacity"
+    leave-to-class="opacity-0"
+  >
+    <slot></slot>
+  </Transition>
+</template>

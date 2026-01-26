@@ -16,9 +16,11 @@ app.use(VueQueryPlugin, {
     defaultOptions: {
       queries: {
         refetchOnWindowFocus: false,
+        staleTime: 3600
       },
     },
   },
+  enableDevtoolsV6Plugin: true
 })
 
 app.mount('#app')
