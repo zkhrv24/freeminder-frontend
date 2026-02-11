@@ -1,6 +1,6 @@
-import { type ITask, DEFAULT_TASK } from './model'
+import { type ITask, DEFAULT_TASK } from './model/types'
 import TaskItem from './ui/TaskItem.vue'
 import TaskEditForm from './ui/TaskEditForm.vue'
-import { useCreateTask } from './api/taskQueries'
+import { useCreateTask } from './api/taskMutations'
 
 export { type ITask, DEFAULT_TASK, TaskItem, TaskEditForm, useCreateTask }

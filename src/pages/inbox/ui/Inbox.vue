@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TaskItem, TaskEditForm, type ITask, DEFAULT_TASK, useCreateTask } from '@/entities/task'
+import { TaskItem, type ITask, DEFAULT_TASK, useCreateTask } from '@/entities/task'
 import { useGetInbox } from '../api/inboxQueries'
 import InboxSkeleton from './InboxSkeleton.vue'
 import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
@@ -11,30 +11,28 @@ const queryClient = useQueryClient()
 
 const { data: inbox, isError, isLoading } = useGetInbox()
 
-const isCreate = ref(false)
 const currentTask = ref<ITask | null>(null)
 
 const createFormRef = ref<ComponentPublicInstance | null>(null)
 
 function onCreateClick() {
   currentTask.value = { ...DEFAULT_TASK }
-  isCreate.value = true
 
   nextTick(() => {
     const formElement = createFormRef.value?.$el as HTMLElement | undefined
 
     if (formElement) {
-      // Плавная прокрутка с учётом доступности
-      formElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'nearest',
-      })
+      // Прокручиваем родительский контейнер
+      const container = formElement.closest('ul') as HTMLElement
+      if (container) {
+        container.scrollTo({
+          top: formElement.offsetTop,
+          behavior: 'smooth',
+        })
+      }
 
-      requestAnimationFrame(() => {
-        const firstInput = formElement.querySelector<HTMLInputElement>('input, textarea')
-        firstInput?.focus()
-      })
+      const firstInput = formElement.querySelector<HTMLInputElement>('input, textarea')
+      firstInput?.focus()
     }
   })
 }
@@ -47,14 +45,13 @@ function onCreate() {
   createTask(
     {
       status: 'inbox',
-      title: currentTask.value?.title,
+      title: currentTask.value.title,
       description: currentTask.value.description,
     },
     {
       onSuccess: () => {
         queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())
         currentTask.value = null
-        isCreate.value = false
       },
     }
   )
@@ -79,27 +76,36 @@ function onCreate() {
       <h2 v-else-if="isError">Произошла ошибка</h2>
 
       <ul v-else class="flex flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll p-4">
-        <FadeTransition>
-          <TaskEditForm
-            ref="createFormRef"
-            v-if="isCreate && currentTask"
-            is-create
-            v-model:task="currentTask"
-            :is-saving="isCreatePending"
-            @save="onCreate"
-            @cancel="isCreate = false"
-          />
-        </FadeTransition>
         <TransitionGroup
           mode="out-in"
-          enter-from-class="translate-x-96 opacity-0"
+          enter-from-class="translate-x-12 opacity-0"
           enter-active-class="transition-all duration-300"
           enter-to-class="translate-x-0 opacity-100"
           leave-from-class="translate-x-0 opacity-100"
           leave-active-class="transition-all duration-300"
-          leave-to-class="translate-x-96 opacity-0"
+          leave-to-class="translate-x-12 opacity-0"
         >
-          <TaskItem v-for="task in inbox" :key="task.id" :task="task" />
+          <TaskItem
+            ref="createFormRef"
+            v-if="currentTask"
+            :task="currentTask"
+            is-create
+            :is-create-pending="isCreatePending"
+            @cancel="currentTask = null"
+            @create="
+              (task) => {
+                currentTask = task
+                onCreate()
+              }
+            "
+          />
+          <TaskItem
+            v-for="task in inbox"
+            :key="task.id"
+            :task="task"
+            @delete="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
+            @update="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
+          />
         </TransitionGroup>
       </ul>
     </FadeTransition>

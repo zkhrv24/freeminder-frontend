@@ -4,6 +4,10 @@ export interface ICreateTaskParams {
   status: string
 }
 
+export interface IUpdateTaskParams extends Partial<ICreateTaskParams> {
+  id: string
+}
+
 export interface ITask {
   id: string
   title: string
@@ -40,4 +44,17 @@ export const DEFAULT_TASK: ITask = {
   recurrence_pattern: '',
   user_id: '',
   waiting_person_id: '',
+}
+
+export interface ITaskProps {
+  task: ITask
+  isCreate?: boolean
+  isCreatePending?: boolean
+}
+
+export interface ITaskEmits {
+  create: [task: ITask]
+  cancel: []
+  delete: []
+  update: []
 }

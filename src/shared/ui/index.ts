@@ -18,5 +18,7 @@ import Settings from './assets/Settings.vue'
 import Dashboard from './assets/Dashboard.vue'
 import Inbox from './assets/Inbox.vue'
 import Plus from './assets/Plus.vue'
+import Delete from './assets/Delete.vue'
+import Edit from './assets/Edit.vue'
 
-export { Freeminder, Google, Loader, Sidebar, SignOut, Settings, Dashboard, Inbox, Plus }
+export { Freeminder, Google, Loader, Sidebar, SignOut, Settings, Dashboard, Inbox, Plus, Delete, Edit }
