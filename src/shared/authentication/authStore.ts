@@ -43,6 +43,12 @@ export const useAuthStore = defineStore('auth', () => {
     return initPromise
   }
 
+  function logout() {
+    isAuthenticated.value = false
+    user.value = null
+    window.location.replace('/auth/login')
+  }
+
   return {
     isAuthenticated,
     isInitialized,
@@ -50,5 +56,6 @@ export const useAuthStore = defineStore('auth', () => {
 
     isLoading,
     checkAuth,
+    logout,
   }
 })
