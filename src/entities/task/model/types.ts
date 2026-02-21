@@ -55,6 +55,6 @@ export interface ITaskProps {
 export interface ITaskEmits {
   create: [task: ITask]
   cancel: []
-  delete: []
-  update: []
+  deleteSuccess: []
+  updateSuccess: []
 }

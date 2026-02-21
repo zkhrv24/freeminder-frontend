@@ -4,8 +4,8 @@ import type { ITask, ITaskProps } from './types'
 
 type ITaskEmit = ((evt: 'create', task: ITask) => void) &
   ((evt: 'cancel') => void) &
-  ((evt: 'delete') => void) &
-  ((evt: 'update') => void)
+  ((evt: 'deleteSuccess') => void) &
+  ((evt: 'updateSuccess') => void)
 
 export function useTaskForm(props: ITaskProps, emit: ITaskEmit) {
   const isEdit = ref<boolean>(false)
@@ -24,7 +24,7 @@ export function useTaskForm(props: ITaskProps, emit: ITaskEmit) {
         },
         {
           onSuccess: () => {
-            emit('update')
+            emit('updateSuccess')
             isEdit.value = false
           },
         }

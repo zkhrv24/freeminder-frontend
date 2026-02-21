@@ -29,7 +29,7 @@ const { mutate: deleteTask, isPending } = useDeleteTask()
     :is-delete-pending="isPending"
     @delete="
       deleteTask(task.id, {
-        onSuccess: () => emit('delete'),
+        onSuccess: () => emit('deleteSuccess'),
       })
     "
   />

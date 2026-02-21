@@ -55,8 +55,8 @@ const { createFormRef, currentTask, onOpenCreateForm, onCreate, isCreatePending 
             v-for="task in inbox"
             :key="task.id"
             :task="task"
-            @delete="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
-            @update="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
+            @delete-success="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
+            @update-success="queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())"
           />
         </TransitionGroup>
       </ul>
