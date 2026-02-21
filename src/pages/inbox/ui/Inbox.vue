@@ -1,61 +1,18 @@
 <script setup lang="ts">
-import { TaskItem, type ITask, DEFAULT_TASK, useCreateTask } from '@/entities/task'
+import { TaskItem } from '@/entities/task'
 import { useGetInbox } from '../api/inboxQueries'
 import InboxSkeleton from './InboxSkeleton.vue'
 import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
-import { nextTick, ref, type ComponentPublicInstance } from 'vue'
 import { useQueryClient } from '@tanstack/vue-query'
 import { INBOX_QUERY_KEYS } from '../api/keys'
+import { useCreateInboxTask } from '../model/useCreateInboxTask'
 
 const queryClient = useQueryClient()
 
 const { data: inbox, isError, isLoading } = useGetInbox()
 
-const currentTask = ref<ITask | null>(null)
-
-const createFormRef = ref<ComponentPublicInstance | null>(null)
-
-function onCreateClick() {
-  currentTask.value = { ...DEFAULT_TASK }
-
-  nextTick(() => {
-    const formElement = createFormRef.value?.$el as HTMLElement | undefined
-
-    if (formElement) {
-      // Прокручиваем родительский контейнер
-      const container = formElement.closest('ul') as HTMLElement
-      if (container) {
-        container.scrollTo({
-          top: formElement.offsetTop,
-          behavior: 'smooth',
-        })
-      }
-
-      const firstInput = formElement.querySelector<HTMLInputElement>('input, textarea')
-      firstInput?.focus()
-    }
-  })
-}
-
-const { mutate: createTask, isPending: isCreatePending } = useCreateTask()
-
-function onCreate() {
-  if (!currentTask.value) return
-
-  createTask(
-    {
-      status: 'inbox',
-      title: currentTask.value.title,
-      description: currentTask.value.description,
-    },
-    {
-      onSuccess: () => {
-        queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())
-        currentTask.value = null
-      },
-    }
-  )
-}
+const { createFormRef, currentTask, onOpenCreateForm, onCreate, isCreatePending } =
+  useCreateInboxTask()
 </script>
 
 <template>
@@ -64,7 +21,7 @@ function onCreate() {
       <BaseButton
         content-class-name="flex items-center gap-2 text-base"
         class-name="px-2 py-1"
-        @click="onCreateClick"
+        @click="onOpenCreateForm"
       >
         <Plus class="size-5" />
         <span>Добавить</span>
@@ -92,12 +49,7 @@ function onCreate() {
             is-create
             :is-create-pending="isCreatePending"
             @cancel="currentTask = null"
-            @create="
-              (task) => {
-                currentTask = task
-                onCreate()
-              }
-            "
+            @create="(task) => onCreate(task)"
           />
           <TaskItem
             v-for="task in inbox"
