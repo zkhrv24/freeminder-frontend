@@ -1,17 +1,13 @@
 import { DEFAULT_TASK, useCreateTask, type ITask } from '@/entities/task'
-import { useQueryClient } from '@tanstack/vue-query'
 import { nextTick, ref, type ComponentPublicInstance } from 'vue'
-import { INBOX_QUERY_KEYS } from '../api/keys'
 
-export function useCreateInboxTask() {
-  const queryClient = useQueryClient()
-
+export function useTaskCreation() {
   const createFormRef = ref<ComponentPublicInstance | null>(null)
   const currentTask = ref<ITask | null>(null)
   const { mutate: createTask, isPending: isCreatePending } = useCreateTask()
 
-  function onOpenCreateForm() {
-    currentTask.value = { ...DEFAULT_TASK }
+  function onOpenCreateForm(status: string) {
+    currentTask.value = { ...DEFAULT_TASK, status: status }
 
     nextTick(() => {
       const formElement = createFormRef.value?.$el as HTMLElement | undefined
@@ -32,20 +28,21 @@ export function useCreateInboxTask() {
     })
   }
 
-  function onCreate(task: ITask) {
+  function onCreate(task: ITask, invalidationCallback: () => void) {
     currentTask.value = task
 
     if (!currentTask.value) return
 
     createTask(
       {
-        status: 'inbox',
+        status: currentTask.value.status,
         title: currentTask.value.title,
         description: currentTask.value.description,
       },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())
+          invalidationCallback()
+          // queryClient.invalidateQueries(INBOX_QUERY_KEYS.invalidate.allInbox())
           currentTask.value = null
         },
       }
@@ -57,6 +54,7 @@ export function useCreateInboxTask() {
     currentTask,
 
     onOpenCreateForm,
-    onCreate, isCreatePending
+    onCreate,
+    isCreatePending,
   }
 }
