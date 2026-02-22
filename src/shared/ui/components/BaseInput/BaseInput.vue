@@ -25,8 +25,8 @@ interface IBaseInputProps {
 }
 
 interface IBaseInputEmits {
-  (e: 'blur'): void
-  (e: 'focus'): void
+  blur: [e: FocusEvent]
+  focus: []
 }
 
 const props = withDefaults(defineProps<IBaseInputProps>(), {
@@ -71,7 +71,7 @@ onMounted(() => {
         isElementVisible(inputRef.value)
       ) {
         try {
-          console.log('asd :>> ');
+          console.log('asd :>> ')
           inputRef.value.focus({ preventScroll: true })
         } catch (e) {
           // Fallback для Safari/iOS
@@ -107,10 +107,6 @@ const togglePasswordVisibility = () => {
 const handleInput = (e: Event) => {
   const target = e.target as HTMLInputElement
   modelValue.value = target.value
-}
-
-const handleBlur = () => {
-  emit('blur')
 }
 
 const handleFocus = () => {
@@ -188,7 +184,7 @@ const className = computed(() =>
         :class="className"
         v-bind="{ ...ariaAttributes, ...attrs }"
         @input="handleInput"
-        @blur="handleBlur"
+        @blur="emit('blur', $event)"
         @focus="handleFocus"
       />
 
