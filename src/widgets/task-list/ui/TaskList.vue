@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { TaskItem, type ITask } from '@/entities/task'
+import { TaskItem, type ITask, type Status } from '@/entities/task'
 import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
 import { useTaskCreation } from '../model/useTaskCreation'
 import TaskListSkeleton from './TaskListSkeleton.vue';
 
 const props = defineProps<{
-  status: string
+  status: Status
   tasks: ITask[] | undefined
   isLoading: boolean
   isError: boolean

@@ -1,18 +1,20 @@
-export interface ICreateTaskParams {
-  title: string
-  description: string
-  status: string
-}
+export const TASK_STATUS = {
+  inbox: 'inbox',
+  next: 'next_action',
+  scheduled: 'scheduled',
+  waiting: 'waiting_for',
+  someday: 'someday_maybe',
+  completed: 'completed',
+  deleted: 'deleted',
+} as const
 
-export interface IUpdateTaskParams extends Partial<ICreateTaskParams> {
-  id: string
-}
+export type Status = (typeof TASK_STATUS)[keyof typeof TASK_STATUS]
 
 export interface ITask {
   id: string
   title: string
   description: string
-  status: string //TODO add status entity
+  status: Status
   priority: number
   due_date: string | null
   created_at: string
@@ -57,4 +59,10 @@ export interface ITaskEmits {
   cancel: []
   deleteSuccess: []
   updateSuccess: []
+}
+
+export type ICreateTaskParams = Pick<ITask, 'title' | 'description' | 'status'>
+
+export interface IUpdateTaskParams extends Partial<ICreateTaskParams> {
+  id: string
 }
