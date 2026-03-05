@@ -12,8 +12,8 @@ onMounted(() => {
 
 <template>
   <Loader
-    class="absolute top-1/2 right-1/2 size-10 animate-spin"
     v-if="authStore.isLoading && !authStore.isInitialized"
+    class="absolute top-1/2 right-1/2 size-10 animate-spin"
   />
   <RouterView v-else />
 

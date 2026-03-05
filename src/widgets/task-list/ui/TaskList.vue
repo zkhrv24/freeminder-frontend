@@ -2,9 +2,9 @@
 import { TaskItem, type ITask, type Status } from '@/entities/task'
 import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
 import { useTaskCreation } from '../model/useTaskCreation'
-import TaskListSkeleton from './TaskListSkeleton.vue';
+import TaskListSkeleton from './TaskListSkeleton.vue'
 
-const props = defineProps<{
+defineProps<{
   status: Status
   tasks: ITask[] | undefined
   isLoading: boolean
@@ -49,8 +49,8 @@ const { createFormRef, currentTask, isCreatePending, onCreate, onOpenCreateForm 
           leave-to-class="translate-x-12 opacity-0"
         >
           <TaskItem
-            ref="createFormRef"
             v-if="currentTask"
+            :ref="createFormRef"
             :task="currentTask"
             is-create
             :is-create-pending="isCreatePending"

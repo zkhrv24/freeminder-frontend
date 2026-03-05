@@ -22,10 +22,13 @@ const { handleSubmit, resetForm } = useForm<TaskFormValues>({
     title: props.task.title,
     description: props.task.description,
   },
-
 })
 
-const { value: title, errorMessage: titleError, handleBlur } = useField<TaskFormValues['title']>('title')
+const {
+  value: title,
+  errorMessage: titleError,
+  handleBlur,
+} = useField<TaskFormValues['title']>('title')
 const { value: description, errorMessage: descriptionError } =
   useField<TaskFormValues['description']>('description')
 
@@ -57,7 +60,7 @@ const onSubmit = handleSubmit((values) => {
 
 <template>
   <li class="base-block rounded-lg p-2 shadow-xs" role="listitem" aria-labelledby="add-task-title">
-    <form @submit.prevent="onSubmit" class="flex flex-col gap-2">
+    <form class="flex flex-col gap-2" @submit.prevent="onSubmit">
       <BaseInput
         :id="`task-${task.id}-title`"
         v-model:model-value="title"
@@ -76,9 +79,9 @@ const onSubmit = handleSubmit((values) => {
         </label>
         <textarea
           :id="`task-${task.id}-description`"
+          v-model="description"
           class="text-sm"
           placeholder="Описание задачи"
-          v-model="description"
           :class="{ 'border-red-500': !!descriptionError }"
         />
         <span v-if="descriptionError" class="text-xs text-red-500">{{ descriptionError }}</span>
@@ -97,8 +100,8 @@ const onSubmit = handleSubmit((values) => {
           type="reset"
           class-name="py-1"
           color="secondary"
-          @click="handleCancel"
           aria-label="Отменить редактирование"
+          @click="handleCancel"
         >
           Отменить
         </BaseButton>

@@ -1,12 +1,12 @@
-import { DEFAULT_TASK, useCreateTask, type ITask } from '@/entities/task'
-import { nextTick, ref, type ComponentPublicInstance } from 'vue'
+import { DEFAULT_TASK, useCreateTask, type ITask, type Status } from '@/entities/task'
+import { nextTick, ref, type VNodeRef } from 'vue'
 
 export function useTaskCreation() {
-  const createFormRef = ref<ComponentPublicInstance | null>(null)
+  const createFormRef = ref<VNodeRef | null>(null)
   const currentTask = ref<ITask | null>(null)
   const { mutate: createTask, isPending: isCreatePending } = useCreateTask()
 
-  function onOpenCreateForm(status: string) {
+  function onOpenCreateForm(status: Status) {
     currentTask.value = { ...DEFAULT_TASK, status: status }
 
     nextTick(() => {

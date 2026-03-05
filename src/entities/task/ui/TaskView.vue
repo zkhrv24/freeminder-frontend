@@ -12,7 +12,7 @@ const emit = defineEmits<{
   delete: []
 }>()
 
-const isEdit = defineModel('isEdit', { required: true })
+const isEdit = defineModel<boolean>('isEdit', { required: true })
 
 async function activateEdit() {
   isEdit.value = true
@@ -28,10 +28,10 @@ async function activateEdit() {
     class="base-block group flex items-center justify-between rounded-md px-2 shadow-xs transition-all duration-300 hover:border-bg-secondary hover:bg-bg-primary/75 hover:shadow-bg-secondary"
   >
     <div class="flex items-center gap-4">
-      <input type="checkbox" :id="`task-${task.id}`" />
+      <input :id="`task-${task.id}`" type="checkbox" />
 
       <div class="flex flex-col gap-1">
-        <label :for="`task-${task.id}`" id="task-title" class="block font-medium">
+        <label id="task-title" :for="`task-${task.id}`" class="block font-medium">
           {{ task.title }}
         </label>
 
