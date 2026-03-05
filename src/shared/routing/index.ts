@@ -1,4 +1,5 @@
 import { Dashboard, Inbox } from '../ui'
+import Next from '../ui/assets/Next.vue'
 
 export const AUTH_ROUTES = {
   LOGIN: {
@@ -23,5 +24,10 @@ export const PROTECTED_ROUTES = {
     path: 'inbox',
     name: 'inbox',
     meta: { requiresAuth: true, nameRus: 'Входящие', icon: Inbox },
+  },
+  NEXT_ACTIONS: {
+    path: 'next',
+    name: 'next',
+    meta: { requiresAuth: true, nameRus: 'Текущие действия', icon: Next },
   },
 }

@@ -28,6 +28,10 @@ export const routes: RouteRecordRaw[] = [
         ...PROTECTED_ROUTES.INBOX,
         component: () => import('@/pages/inbox'),
       },
+      {
+        ...PROTECTED_ROUTES.NEXT_ACTIONS,
+        component: () => import('@/pages/next-actions'),
+      },
     ],
   },
 ]
