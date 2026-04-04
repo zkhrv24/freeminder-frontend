@@ -4,6 +4,8 @@ import App from './App.vue'
 import { router } from './routing'
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { createPinia } from 'pinia'
+import PrimeVue from 'primevue/config'
+import FreeminderPreset from './styles/theme'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -16,11 +18,17 @@ app.use(VueQueryPlugin, {
     defaultOptions: {
       queries: {
         refetchOnWindowFocus: false,
-        staleTime: 3600
+        staleTime: 3600,
       },
     },
   },
-  enableDevtoolsV6Plugin: true
+  enableDevtoolsV6Plugin: true,
+})
+
+app.use(PrimeVue, {
+  theme: {
+    preset: FreeminderPreset,
+  },
 })
 
 app.mount('#app')

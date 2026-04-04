@@ -22,6 +22,7 @@ export default typescriptEslint.config(
       },
     },
     rules: {
+      'vue/multi-word-component-names': ['warn']
       // your rules
     },
   },

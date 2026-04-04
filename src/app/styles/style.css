@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'primeicons/primeicons.css';
 
 @layer base {
   #app {
@@ -120,6 +121,20 @@
 }
 
 @theme {
+
+  --color-surface-0: var(--surface-0);
+  --color-surface-50: var(--surface-50);
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-surface-300: var(--surface-300);
+  --color-surface-400: var(--surface-400);
+  --color-surface-500: var(--surface-500);
+  --color-surface-600: var(--surface-600);
+  --color-surface-700: var(--surface-700);
+  --color-surface-800: var(--surface-800);
+  --color-surface-900: var(--surface-900);
+  --color-surface-950: var(--surface-950);
+
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
 
@@ -138,6 +153,19 @@
 }
 
 :root {
+  --surface-0: '#ffffff';
+  --surface-50: '#f6f7f9';
+  --surface-100: '#eceef2';
+  --surface-200: '#d9dde5';
+  --surface-300: '#c2c8d4';
+  --surface-400: '#a0a9bb';
+  --surface-500: '#7d889e';
+  --surface-600: '#5e6a80';
+  --surface-700: '#455063';
+  --surface-800: '#2d3547';
+  --surface-900: '#181e2d';
+  --surface-950: '#0d1119';
+
   --primary: #7facec;
   --primary-dark: #5c96e7;
 
