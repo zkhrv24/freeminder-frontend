@@ -2,6 +2,7 @@
 import { nextTick } from 'vue'
 import type { ITask } from '../model/types'
 import TaskActions from './TaskActions.vue'
+import { Checkbox } from 'primevue'
 
 const props = defineProps<{
   task: ITask
@@ -25,10 +26,10 @@ async function activateEdit() {
 
 <template>
   <li
-    class="base-block group flex items-center justify-between rounded-md px-2 shadow-xs transition-all duration-300 hover:border-bg-secondary hover:bg-bg-primary/75 hover:shadow-bg-secondary"
+    class="base-block group flex items-center justify-between rounded-md px-2 py-1 shadow-xs transition-all duration-300 hover:border-bg-secondary hover:bg-bg-primary/75 hover:shadow-bg-secondary"
   >
     <div class="flex items-center gap-4">
-      <input :id="`task-${task.id}`" type="checkbox" />
+      <Checkbox :input-id="`task-${task.id}`" size="small" />
 
       <div class="flex flex-col gap-1">
         <label id="task-title" :for="`task-${task.id}`" class="block font-medium">

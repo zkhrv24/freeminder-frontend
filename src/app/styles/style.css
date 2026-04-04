@@ -114,14 +114,7 @@
   }
 }
 
-@layer components {
-  .base-block {
-    @apply rounded border border-borders bg-bg-primary/50 shadow backdrop-blur-2xl;
-  }
-}
-
 @theme {
-
   --color-surface-0: var(--surface-0);
   --color-surface-50: var(--surface-50);
   --color-surface-100: var(--surface-100);
@@ -153,18 +146,18 @@
 }
 
 :root {
-  --surface-0: '#ffffff';
-  --surface-50: '#f6f7f9';
-  --surface-100: '#eceef2';
-  --surface-200: '#d9dde5';
-  --surface-300: '#c2c8d4';
-  --surface-400: '#a0a9bb';
-  --surface-500: '#7d889e';
-  --surface-600: '#5e6a80';
-  --surface-700: '#455063';
-  --surface-800: '#2d3547';
-  --surface-900: '#181e2d';
-  --surface-950: '#0d1119';
+  --surface-0: #ffffff;
+  --surface-50: #f6f7f9;
+  --surface-100: #eceef2;
+  --surface-200: #d9dde5;
+  --surface-300: #c2c8d4;
+  --surface-400: #a0a9bb;
+  --surface-500: #7d889e;
+  --surface-600: #5e6a80;
+  --surface-700: #455063;
+  --surface-800: #2d3547;
+  --surface-900: #181e2d;
+  --surface-950: #0d1119;
 
   --primary: #7facec;
   --primary-dark: #5c96e7;
@@ -181,4 +174,10 @@
   --txt-secondary: #74757a;
 
   --error: #dd2222;
+}
+
+@layer components {
+  .base-block {
+    @apply rounded border border-surface-200 bg-bg-primary/50 shadow-2xs backdrop-blur-2xl transition-all duration-300;
+  }
 }

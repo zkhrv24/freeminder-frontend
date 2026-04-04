@@ -19,20 +19,6 @@ const FreeminderPreset = definePreset(Aura, {
 
     colorScheme: {
       light: {
-        // primary: {
-        //   color:         '#6B7AE0',
-        //   contrastColor: '#ffffff',
-        //   hoverColor:    '#5A68D0',
-        //   activeColor:   '#4A57C0',
-        // },
-
-        // highlight: {
-        //   background:      'rgba(107, 122, 224, 0.12)',
-        //   focusBackground: 'rgba(107, 122, 224, 0.20)',
-        //   color:           '#4A57C0',
-        //   focusColor:      '#3A47B0',
-        // },
-
         // Нейтральная шкала — холодно-лавандовые оттенки вместо серых
         surface: {
           0: '#ffffff',
@@ -48,52 +34,6 @@ const FreeminderPreset = definePreset(Aura, {
           900: '#181e2d',
           950: '#0d1119',
         },
-
-        // text: {
-        //   color:           '#2d2d4e',
-        //   hoverColor:      '#1a1a35',
-        //   mutedColor:      '#888899',
-        //   hoverMutedColor: '#666677',
-        // },
-
-        // content: {
-        //   background:      '#ffffff',
-        //   hoverBackground: '#f5f5fc',
-        //   borderColor:     '#e8e8f2',
-        //   color:           '#2d2d4e',
-        //   hoverColor:      '#1a1a35',
-        // },
-
-        // overlay: {
-        //   select: {
-        //     background:  '#ffffff',
-        //     borderColor: '#e2e2f2',
-        //     color:       '#2d2d4e',
-        //   },
-        //   popover: {
-        //     background:  '#ffffff',
-        //     borderColor: '#e2e2f2',
-        //     color:       '#2d2d4e',
-        //   },
-        //   modal: {
-        //     background:  '#ffffff',
-        //     borderColor: '#e2e2f2',
-        //     color:       '#2d2d4e',
-        //   },
-        // },
-
-        // formField: {
-        //   background:          '#ffffff',
-        //   disabledBackground:  '#f0f0f8',
-        //   filledBackground:    '#f5f5fc',
-        //   borderColor:         '#dcdcee',
-        //   hoverBorderColor:    '#6B7AE0',
-        //   focusBorderColor:    '#6B7AE0',
-        //   invalidBorderColor:  '#e57373',
-        //   color:               '#2d2d4e',
-        //   placeholderColor:    '#9999bb',
-        //   shadow:              '0 0 0 3px rgba(107, 122, 224, 0.10)',
-        // },
 
         list: {
           option: {
@@ -114,6 +54,22 @@ const FreeminderPreset = definePreset(Aura, {
             color: '#4a4a6e',
             focusColor: '#4A57C0',
             activeColor: '#4A57C0',
+          },
+        },
+      },
+    },
+  },
+  components: {
+    button: {
+      colorScheme: {
+        light: {
+          root: {
+            secondary: {
+              background: '{surface.0}',
+              hoverBackground: '{surface.50}',
+              borderColor: '{surface.300}',
+              hoverBorderColor: '{surface.400}'
+            },
           },
         },
       },

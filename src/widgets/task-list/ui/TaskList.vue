@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { TaskItem, type ITask, type Status } from '@/entities/task'
-import { BaseButton, FadeTransition, Plus } from '@/shared/ui'
+import { FadeTransition } from '@/shared/ui'
 import { useTaskCreation } from '../model/useTaskCreation'
 import TaskListSkeleton from './TaskListSkeleton.vue'
+import { Button } from 'primevue'
 
 defineProps<{
   status: Status
@@ -24,14 +25,7 @@ const { createFormRef, currentTask, isCreatePending, onCreate, onOpenCreateForm 
 <template>
   <main class="base-block flex h-full flex-1 flex-col rounded-lg">
     <header class="border-b border-borders-secondary p-2 px-4 shadow-xs">
-      <BaseButton
-        content-class-name="flex items-center gap-2 text-base"
-        class-name="px-2 py-1"
-        @click="onOpenCreateForm(status)"
-      >
-        <Plus class="size-5" />
-        <span>Добавить</span>
-      </BaseButton>
+      <Button icon="pi pi-plus" size="small" label="Добавить" @click="() => onOpenCreateForm(status)" />
     </header>
     <FadeTransition>
       <TaskListSkeleton v-if="isLoading" />

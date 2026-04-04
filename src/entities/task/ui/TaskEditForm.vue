@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { BaseButton, BaseInput } from '@/shared/ui'
 import type { ITask } from '../model/types'
 import { watch } from 'vue'
 import { useField, useForm } from 'vee-validate'
 import { taskSchema, type TaskFormValues } from '../model/taskSchema'
 import { toTypedSchema } from '@vee-validate/zod'
+import { Button, InputText, Message, Textarea } from 'primevue'
 
 const props = defineProps<{
   task: ITask
@@ -29,8 +29,8 @@ const {
   errorMessage: titleError,
   handleBlur,
 } = useField<TaskFormValues['title']>('title')
-const { value: description, errorMessage: descriptionError } =
-  useField<TaskFormValues['description']>('description')
+
+const { value: description } = useField<TaskFormValues['description']>('description')
 
 watch(
   () => props.task,
@@ -61,15 +61,21 @@ const onSubmit = handleSubmit((values) => {
 <template>
   <li class="base-block rounded-lg p-2 shadow-xs" role="listitem" aria-labelledby="add-task-title">
     <form class="flex flex-col gap-2" @submit.prevent="onSubmit">
-      <BaseInput
-        :id="`task-${task.id}-title`"
-        v-model:model-value="title"
-        label="Название"
-        class-name="p-1 px-2 text-sm rounded"
-        placeholder="Задача"
-        :error="titleError"
-        @blur="handleBlur($event)"
-      />
+      <div class="flex flex-col gap-1">
+        <label :for="`task-${task.id}-title`" class="text-sm font-semibold">Задача</label>
+        <InputText
+          :id="`task-${task.id}-title`"
+          v-model:model-value="title"
+          placeholder="Задача"
+          size="small"
+          :invalid="!!titleError"
+          @blur="handleBlur($event)"
+        />
+        <Message v-if="titleError" severity="error" size="small" variant="simple">
+          {{ titleError }}
+        </Message>
+      </div>
+
       <div class="flex flex-col gap-1">
         <label
           :for="`task-${task.id}-description`"
@@ -77,34 +83,24 @@ const onSubmit = handleSubmit((values) => {
         >
           Описание
         </label>
-        <textarea
+        <Textarea
           :id="`task-${task.id}-description`"
           v-model="description"
-          class="text-sm"
+          size="small"
           placeholder="Описание задачи"
-          :class="{ 'border-red-500': !!descriptionError }"
         />
-        <span v-if="descriptionError" class="text-xs text-red-500">{{ descriptionError }}</span>
       </div>
 
       <div class="flex items-center gap-2 text-sm">
-        <BaseButton
-          type="submit"
-          class-name="py-1"
-          :loading="isPending"
-          aria-label="Сохранить изменения"
-        >
-          Сохранить
-        </BaseButton>
-        <BaseButton
+        <Button type="submit" label="Сохранить" size="small" :loading="isPending" />
+        <Button
           type="reset"
-          class-name="py-1"
-          color="secondary"
-          aria-label="Отменить редактирование"
+          severity="secondary"
+          label="Отменить"
+          size="small"
+          :loading="isPending"
           @click="handleCancel"
-        >
-          Отменить
-        </BaseButton>
+        />
       </div>
     </form>
   </li>

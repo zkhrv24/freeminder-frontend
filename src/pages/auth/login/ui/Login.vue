@@ -25,7 +25,7 @@ const { mutate, error, isPending } = useLogin()
       </div>
 
       <div class="flex flex-col gap-1">
-        <label for="login">Пароль</label>
+        <label for="password">Пароль</label>
         <Password
           id="password"
           v-model="password"

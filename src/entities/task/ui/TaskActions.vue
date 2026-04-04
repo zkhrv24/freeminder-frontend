@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { BaseButton, Delete, Edit } from '@/shared/ui'
+import { Button } from 'primevue'
 
-const props = defineProps<{
+defineProps<{
   isDeletePending: boolean
 }>()
 
@@ -13,23 +13,21 @@ const emit = defineEmits<{
 
 <template>
   <div class="flex items-center gap-2">
-    <BaseButton
-      variant="ghost"
-      color="secondary"
-      class-name="p-1 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-all"
+    <Button
+      variant="text"
+      icon="pi pi-pencil"
+      size="small"
+      class="pointer-events-none opacity-0 transition-all! group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100"
       @click="emit('activateEdit')"
-    >
-      <Edit class="size-5" />
-    </BaseButton>
+    />
 
-    <BaseButton
-      variant="ghost"
-      color="error"
-      :loading="isDeletePending"
-      class-name="p-1 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-all"
+    <Button
+      severity="danger"
+      variant="text"
+      icon="pi pi-trash"
+      size="small"
+      class="pointer-events-none opacity-0 transition-all! group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100"
       @click="emit('delete')"
-    >
-      <Delete class="size-5" />
-    </BaseButton>
+    />
   </div>
 </template>
