@@ -36,6 +36,10 @@ export const routes: RouteRecordRaw[] = [
         ...PROTECTED_ROUTES.SCHEDULED,
         component: () => import('@/pages/scheduled'),
       },
+      {
+        ...PROTECTED_ROUTES.WAITING,
+        component: () => import('@/pages/waiting'),
+      },
     ],
   },
 ]
