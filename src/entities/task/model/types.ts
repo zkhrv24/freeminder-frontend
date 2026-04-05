@@ -1,14 +1,24 @@
 export const TASK_STATUS = {
-  inbox: 'inbox',
-  next: 'next_action',
-  scheduled: 'scheduled',
-  waiting: 'waiting_for',
-  someday: 'someday_maybe',
-  completed: 'completed',
-  deleted: 'deleted',
+  inbox: { eng: 'inbox', rus: 'Входящие' },
+  next: { eng: 'next_action', rus: 'Текущие действия' },
+  scheduled: { eng: 'scheduled', rus: 'Календарь' },
+  waiting: { eng: 'waiting_for', rus: 'Ожидание' },
+  someday: { eng: 'someday_maybe', rus: 'Когда-нибудь потом' },
+  completed: { eng: 'completed', rus: 'Выполненные' },
+  deleted: { eng: 'deleted', rus: 'Удаленные' },
 } as const
 
-export type Status = (typeof TASK_STATUS)[keyof typeof TASK_STATUS]
+export const ACTIVE_TASK_STATUS = {
+  inbox: TASK_STATUS.inbox,
+  next: TASK_STATUS.next,
+  scheduled: TASK_STATUS.scheduled,
+  waiting: TASK_STATUS.waiting,
+  someday: TASK_STATUS.someday,
+} as const
+
+export const taskStatusValues = Object.values(TASK_STATUS).map(status => status.eng)
+
+export type Status = (typeof TASK_STATUS)[keyof typeof TASK_STATUS]['eng']
 
 export interface ITask {
   id: string
@@ -33,7 +43,7 @@ export const DEFAULT_TASK: ITask = {
   id: 'new-task',
   title: '',
   description: '',
-  status: 'inbox',
+  status: TASK_STATUS.inbox.eng,
   created_at: '',
   completed_at: null,
   updated_at: '',

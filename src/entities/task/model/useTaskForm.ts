@@ -21,6 +21,7 @@ export function useTaskForm(props: ITaskProps, emit: ITaskEmit) {
           id: task.id,
           title: task.title,
           description: task.description,
+          status: task.status
         },
         {
           onSuccess: () => {
