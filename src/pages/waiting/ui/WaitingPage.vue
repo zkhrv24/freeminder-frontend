@@ -8,7 +8,7 @@ import { WAITING_QUERY_KEYS } from '../api/queryKeys'
 
 const queryClient = useQueryClient()
 
-const { data: scheduled, isLoading, isError } = useGetWaiting()
+const { data: waiting, isLoading, isError } = useGetWaiting()
 
 function invalidateQuery() {
   queryClient.invalidateQueries({ queryKey: WAITING_QUERY_KEYS.lists.all() })
@@ -18,7 +18,7 @@ function invalidateQuery() {
 <template>
   <TaskList
     :status="TASK_STATUS.waiting.eng"
-    :tasks="scheduled"
+    :tasks="waiting"
     :is-error="isError"
     :is-loading="isLoading"
     @create-success="invalidateQuery"

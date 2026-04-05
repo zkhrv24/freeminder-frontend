@@ -40,6 +40,10 @@ export const routes: RouteRecordRaw[] = [
         ...PROTECTED_ROUTES.WAITING,
         component: () => import('@/pages/waiting'),
       },
+      {
+        ...PROTECTED_ROUTES.SOMEDAY,
+        component: () => import('@/pages/someday'),
+      },
     ],
   },
 ]
