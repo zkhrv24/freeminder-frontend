@@ -16,7 +16,7 @@ function invalidateQuery() {
 
 <template>
   <TaskList
-    :status="TASK_STATUS.next"
+    :status="TASK_STATUS.next.eng"
     :tasks="nextActions"
     :is-error="isError"
     :is-loading="isLoading"

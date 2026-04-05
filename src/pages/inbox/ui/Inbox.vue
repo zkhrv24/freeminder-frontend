@@ -12,7 +12,7 @@ const { data: inbox, isError, isLoading } = useGetInbox()
 
 <template>
   <TaskList
-    :status="TASK_STATUS.inbox"
+    :status="TASK_STATUS.inbox.eng"
     :tasks="inbox"
     :is-error="isError"
     :is-loading="isLoading"
